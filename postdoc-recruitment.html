@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="浙江大学—杭州电子科技大学联合招聘博士后：新型存储器件、存算一体与端侧AI芯片方向。">
+    <title>浙江大学—杭州电子科技大学联合招聘博士后</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --zju-blue: #0056b3;
+            --deep-blue: #083b70;
+            --ink: #172033;
+            --muted: #5f6f85;
+            --line: #dfe7f0;
+            --soft-blue: #eef6ff;
+            --paper: #ffffff;
+            --warning: #fff7df;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 90% 0%, rgba(0, 86, 179, 0.11), transparent 32%),
+                linear-gradient(180deg, #f6faff 0, #ffffff 360px);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .topbar {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 24px 24px 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--zju-blue);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .page {
+            max-width: 1040px;
+            margin: 18px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            background: linear-gradient(135deg, var(--deep-blue), var(--zju-blue));
+            border-radius: 22px;
+            padding: 54px 58px;
+            box-shadow: 0 18px 45px rgba(8, 59, 112, 0.19);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            right: -70px;
+            top: -90px;
+            border: 38px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border: 1px solid rgba(255,255,255,.28);
+            background: rgba(255,255,255,.1);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        h1 {
+            position: relative;
+            z-index: 1;
+            margin-top: 18px;
+            font-size: clamp(30px, 4.5vw, 48px);
+            line-height: 1.25;
+            letter-spacing: .02em;
+        }
+
+        .hero-subtitle {
+            position: relative;
+            z-index: 1;
+            margin-top: 16px;
+            max-width: 820px;
+            font-size: clamp(17px, 2.2vw, 22px);
+            line-height: 1.55;
+            font-weight: 600;
+            color: #e9f4ff;
+        }
+
+        .hero-tags {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 25px;
+        }
+
+        .hero-tags span {
+            padding: 6px 12px;
+            border-radius: 7px;
+            background: rgba(255,255,255,.13);
+            font-size: 13px;
+        }
+
+        .content-card {
+            margin-top: 24px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 38px 42px;
+            box-shadow: 0 8px 28px rgba(33, 58, 88, 0.06);
+        }
+
+        .lead { font-size: 16px; color: #35445a; }
+
+        .section {
+            margin-top: 34px;
+            padding-top: 30px;
+            border-top: 1px solid var(--line);
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 16px;
+            color: var(--deep-blue);
+            font-size: 21px;
+            line-height: 1.35;
+        }
+
+        h2 i {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            color: var(--zju-blue);
+            background: var(--soft-blue);
+            font-size: 15px;
+        }
+
+        ul, ol { padding-left: 1.35em; }
+        li { margin: 8px 0; color: #34445b; }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits li {
+            margin: 0;
+            padding: 15px 16px;
+            border: 1px solid #dbe8f6;
+            border-radius: 10px;
+            background: #f8fbff;
+        }
+
+        .email-warning {
+            margin: 16px 0 18px;
+            padding: 14px 16px;
+            border: 1px solid #efd68a;
+            border-radius: 10px;
+            background: var(--warning);
+            color: #72530b;
+            font-weight: 600;
+        }
+
+        .email-warning a {
+            color: #72530b;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        .closing {
+            margin-top: 32px;
+            padding: 20px 22px;
+            border-left: 4px solid var(--zju-blue);
+            border-radius: 0 10px 10px 0;
+            background: var(--soft-blue);
+            color: var(--deep-blue);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        footer {
+            padding: 30px 0 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .hero { padding: 36px 25px; border-radius: 16px; }
+            .content-card { padding: 27px 22px; border-radius: 14px; }
+            .benefits { grid-template-columns: 1fr; }
+            .page, .topbar { padding-left: 16px; padding-right: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <a class="back-link" href="index.html#joinus"><i class="fa-solid fa-arrow-left"></i> 返回课题组主页</a>
+    </div>
+
+    <main class="page">
+        <header class="hero">
+            <span class="eyebrow"><i class="fa-solid fa-user-plus"></i> 博士后招聘 · 长期有效</span>
+            <h1>浙江大学—杭州电子科技大学<br>联合招聘博士后</h1>
+            <p class="hero-subtitle">年薪45万+｜新型存储器件·存算一体·端侧AI芯片｜优秀者出站可优先推荐留杭电工作</p>
+            <div class="hero-tags">
+                <span>工作地点：杭州</span>
+                <span>联合导师指导</span>
+                <span>材料—器件—芯片—系统交叉平台</span>
+            </div>
+        </header>
+
+        <article class="content-card">
+            <p class="lead">浙江大学与杭州电子科技大学联合团队面向海内外公开招聘博士后研究人员。团队聚焦新型存储器件、存算一体与端侧AI芯片等前沿方向，合作团队在相关领域发表多篇CNS子刊论文，具备材料、器件、芯片设计与嵌入式系统交叉研究平台。欢迎材料、化学、微电子、芯片设计、嵌入式开发等相关方向博士加入！</p>
+
+            <section class="section">
+                <h2><i class="fa-solid fa-flask"></i>研究方向</h2>
+                <ul>
+                    <li>新型存储器件（如新型非易失存储、忆阻器、铁电/相变存储等）</li>
+                    <li>存算一体器件与架构</li>
+                    <li>端侧AI芯片与嵌入式智能系统</li>
+                    <li>材料、器件、电路、算法与系统交叉研究</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2><i class="fa-solid fa-clipboard-check"></i>岗位要求</h2>
+                <ol>
+                    <li>已获得或即将获得材料、化学、微电子、集成电路、芯片设计、嵌入式开发等相关专业博士学位；</li>
+                    <li>符合博士后进站基本条件，具备独立科研能力和良好团队合作精神；</li>
+                    <li>在相关方向有论文、专利、器件制备、芯片设计或嵌入式开发经验者优先；</li>
+                    <li>对新型存储器件、存算一体、端侧AI芯片方向有浓厚兴趣，愿意开展交叉创新研究。</li>
+                </ol>
+            </section>
+
+            <section class="section">
+                <h2><i class="fa-solid fa-star"></i>岗位待遇</h2>
+                <ul class="benefits">
+                    <li><strong>年薪45万+</strong>，具体构成与发放按联合培养及学校正式政策执行；</li>
+                    <li>享受博士后相关福利政策，具体以正式协议为准；</li>
+                    <li>优秀者出站后可优先推荐留杭州电子科技大学工作，具体按学校人才引进程序执行；</li>
+                    <li>依托浙江大学与杭州电子科技大学联合平台，接受联合导师指导，支持申报各类博士后基金、自然科学基金及人才项目；</li>
+                    <li><strong>工作地点：杭州。</strong></li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2><i class="fa-solid fa-paper-plane"></i>申请方式</h2>
+                <p>请将以下材料发送至邮箱：</p>
+                <div class="email-warning"><i class="fa-solid fa-envelope"></i> <a href="mailto:zhangyishu@zju.edu.cn">zhangyishu@zju.edu.cn</a></div>
+                <ol>
+                    <li>个人简历（含教育经历、科研经历、代表性成果）；</li>
+                    <li>代表性论文、专利或工程项目成果简介；</li>
+                    <li>简要研究计划或研究兴趣说明；</li>
+                    <li>推荐人信息或推荐信（如有）。</li>
+                </ol>
+                <p style="margin-top:16px;"><strong>邮件标题请注明：“博士后申请+姓名+研究方向”。本招聘长期有效，招满为止。</strong></p>
+            </section>
+
+            <p class="closing">欢迎有志于新型存储、存算一体和端侧AI芯片研究的青年博士加盟！</p>
+        </article>
+
+        <footer>© 2026 后摩尔忆阻器实验室 · Post-Moore Memristor Lab</footer>
+    </main>
+</body>
+</html>
