@@ -359,6 +359,86 @@
             text-align: justify;
         }
 
+        .join-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 14px;
+            padding: 8px 13px;
+            border-radius: 7px;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .join-card-link:hover {
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        /* 团队概况：仅展示团队规模与研究平台，不公开成员隐私 */
+        .team-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .team-stat-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .team-stat-card i {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .team-stat-number {
+            display: block;
+            color: var(--primary-color);
+            font-size: 28px;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .team-stat-label {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .team-note {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .team-note-card {
+            background: var(--bg-light);
+            border-left: 3px solid var(--primary-color);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 16px 18px;
+        }
+
+        .team-note-card h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .team-note-card p {
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
         /* ─── 标签切换器组件 ─── */
         .custom-tabs-container {
             margin-bottom: 25px;
@@ -508,6 +588,10 @@
             gap: 16px;
         }
 
+        .patent-card .item-title {
+            padding-right: 90px;
+        }
+
         /* 教育工作经历 */
         .exp-box {
             display: flex;
@@ -636,6 +720,16 @@
                 width: 100%;
             }
 
+            .team-stats,
+            .team-note {
+                grid-template-columns: 1fr;
+            }
+
+            .patent-card .item-title {
+                padding-right: 0;
+                margin-top: 26px;
+            }
+
             .lang-switch-fab {
                 bottom: auto;
                 top: 15px;
@@ -683,6 +777,12 @@
                         <a href="#news">
                             <i class="fa-regular fa-newspaper"></i>
                             <span class="trans-zh">新闻动态</span><span class="trans-en">News</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#team">
+                            <i class="fa-solid fa-people-group"></i>
+                            <span class="trans-zh">团队概况</span><span class="trans-en">Team</span>
                         </a>
                     </li>
                     <li>
@@ -746,8 +846,8 @@
                     <span class="trans-zh">个人简介</span><span class="trans-en">Biography</span>
                 </h2>
                 <div class="intro-text">
-                    <p class="trans-zh">张亦舒博士，浙江大学杭州国际科创中心/集成电路学院“科创百人计划”研究员、博士生导师。主要研究方向是基于新型存储器件（RRAM和FeRAM）实现的存算一体和神经形态计算芯片。2021年底加入浙江大学杭州国际科创中心，负责后摩尔忆阻器实验室的建设。入选浙江省海外高层次青年人才。近年来在相关领域发表学术论文50余篇，包括Nature Communications、Advanced Materials、IEEE TED等。主持国家自然科学基金、浙江省自然科学基金重大项目等多项国家及省部级科研项目。</p>
-                    <p class="trans-en">Dr. Yishu Zhang is a "ZJU-ZCG" Fellow and Ph.D. Advisor at the Hangzhou Global Scientific and Technological Innovation Center / School of Integrated Circuits, Zhejiang University. Her research mainly focuses on In-Memory Computing (IMC) and neuromorphic computing chips based on emerging non-volatile memory devices (RRAM & FeRAM). She joined Zhejiang University at the end of 2021 and is currently leading the Post-Moore Memristor Lab. She has been selected for the Zhejiang Provincial Overseas High-Level Young Talents Program. In recent years, she has published over 50 academic papers in prestigious journals and conferences, including Nature Communications, Advanced Materials, IEEE TED, etc. She has also served as the Principal Investigator (PI) for several national and provincial projects, such as National Natural Science Foundation of China (NSFC) and Major Project of Natural Science Foundation of Zhejiang Province.</p>
+                    <p class="trans-zh">张亦舒博士，浙江大学杭州国际科创中心/集成电路学院“科创百人计划”研究员、博士生导师，浙江省派“科技副总”，DAC技术程序委员会委员（TPC）。主要研究方向是基于新型存储器件（RRAM和FeRAM）实现的存算一体和神经形态计算芯片。2021年底加入浙江大学杭州国际科创中心，负责后摩尔忆阻器实验室的建设。入选浙江省海外高层次青年人才。近年来在相关领域发表学术论文110余篇，包括National Science Review、Nature Communications、Advanced Materials、IEDM、IEEE EDL/TED等。主持国家重点研发计划青年科学家、国家自然科学基金、浙江省自然科学基金重大项目等多项国家及省部级科研项目。</p>
+                    <p class="trans-en">Dr. Yishu Zhang is a “ZJU-ZCG” Fellow and Ph.D. Advisor at the Hangzhou Global Scientific and Technological Innovation Center / School of Integrated Circuits, Zhejiang University. She also serves as a provincially appointed Science and Technology Vice President and a Technical Program Committee member of the Design Automation Conference (DAC). Her research focuses on in-memory computing and neuromorphic computing chips based on emerging memory devices, including RRAM and FeRAM. She joined the Hangzhou Global Scientific and Technological Innovation Center at the end of 2021 and established the Post-Moore Memristor Lab. She was selected for the Zhejiang Provincial Overseas High-Level Young Talents Program. She has published more than 110 papers in venues including National Science Review, Nature Communications, Advanced Materials, IEDM, IEEE EDL and IEEE TED, and has led multiple national and provincial research programs, including a National Key R&amp;D Program Young Scientist Project, projects funded by the National Natural Science Foundation of China, and a Major Project of the Natural Science Foundation of Zhejiang Province.</p>
                 </div>
                 
                 <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--text-dark);">
@@ -769,6 +869,46 @@
                     <div class="interest-card">
                         <i class="fa-solid fa-layer-group"></i>
                         <span class="trans-zh">集成电路工艺开发</span><span class="trans-en">IC Process Development</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 团队概况模块：仅展示汇总信息，避免公开成员个人隐私 -->
+            <section id="team" class="section-block">
+                <h2 class="section-title">
+                    <span class="trans-zh">团队概况</span><span class="trans-en">Team</span>
+                </h2>
+                <div class="intro-text">
+                    <p class="trans-zh">后摩尔忆阻器实验室是一支覆盖材料、器件、电路、算法与嵌入式系统的交叉研究团队。团队重视开放协作与学生成长，以下仅展示成员类别与规模，不公开成员个人信息。</p>
+                    <p class="trans-en">The Post-Moore Memristor Lab is an interdisciplinary team spanning materials, devices, circuits, algorithms and embedded systems. To protect member privacy, only aggregate team information is presented.</p>
+                </div>
+                <div class="team-stats">
+                    <div class="team-stat-card">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span class="team-stat-number">2</span>
+                        <span class="team-stat-label trans-zh">博士后</span><span class="team-stat-label trans-en">Postdoctoral Fellows</span>
+                    </div>
+                    <div class="team-stat-card">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span class="team-stat-number">5</span>
+                        <span class="team-stat-label trans-zh">博士研究生</span><span class="team-stat-label trans-en">Ph.D. Students</span>
+                    </div>
+                    <div class="team-stat-card">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="team-stat-number">10</span>
+                        <span class="team-stat-label trans-zh">硕士研究生</span><span class="team-stat-label trans-en">Master Students</span>
+                    </div>
+                </div>
+                <div class="team-note">
+                    <div class="team-note-card">
+                        <h3 class="trans-zh">交叉研究平台</h3><h3 class="trans-en">Interdisciplinary Platform</h3>
+                        <p class="trans-zh">围绕新型存储器件、存算一体、神经形态计算与端侧AI，贯通材料制备、器件表征、芯片设计和系统验证。</p>
+                        <p class="trans-en">Research spans emerging memory, in-memory computing, neuromorphic computing and edge AI, from materials and device characterization to chip design and system validation.</p>
+                    </div>
+                    <div class="team-note-card">
+                        <h3 class="trans-zh">培养与合作</h3><h3 class="trans-en">Training &amp; Collaboration</h3>
+                        <p class="trans-zh">鼓励独立探索、跨方向协作和开放交流，为青年研究人员提供科研训练、学术交流与联合培养机会。</p>
+                        <p class="trans-en">The lab encourages independent inquiry, cross-disciplinary collaboration and open communication, with opportunities for research training, academic exchange and joint supervision.</p>
                     </div>
                 </div>
             </section>
@@ -832,6 +972,10 @@
                             <span class="trans-zh"><strong>专业背景要求：</strong> 电子科学与技术、电子信息、集成电路科学与工程、集成电路工程、材料、物理或化学等相关专业。具有微电子工艺、器件测试或芯片设计经验者优先。</span>
                             <span class="trans-en"><strong>Background Requirements:</strong> Electronic Science and Technology, Electronic Information, Integrated Circuit Science and Engineering, Integrated Circuit Engineering, Materials Science, Physics, Chemistry, or related disciplines. Experience in nanofabrication, device characterization, or IC design is highly preferred.</span>
                         </div>
+                        <a class="join-card-link" href="postdoc-recruitment.html" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span class="trans-zh">查看联合招聘详情</span><span class="trans-en">View Joint Recruitment</span>
+                        </a>
                     </div>
                     <div class="join-card">
                         <div class="join-card-title">
@@ -870,6 +1014,7 @@
                             <li class="year-tab-item" data-year="2023" onclick="filterJournalYear('2023', this)">2023</li>
                             <li class="year-tab-item" data-year="2022" onclick="filterJournalYear('2022', this)">2022</li>
                             <li class="year-tab-item" data-year="2021" onclick="filterJournalYear('2021', this)">2021</li>
+                            <li class="year-tab-item" data-year="2020" onclick="filterJournalYear('2020', this)">2020</li>
                             <li class="year-tab-item" data-year="2019" onclick="filterJournalYear('2019', this)">2019</li>
                             <li class="year-tab-item" data-year="2018" onclick="filterJournalYear('2018', this)">2018</li>
                         </ul>
@@ -884,6 +1029,11 @@
                             <li class="year-tab-item" data-conf-year="2023" onclick="filterConferenceYear('2023', this)">2023</li>
                         </ul>
                     </div>
+                </div>
+
+                <div class="item-meta" style="margin: -8px 0 18px;">
+                    <span class="trans-zh">作者标记：* 通讯作者；# 或 § 共同第一作者。</span>
+                    <span class="trans-en">Author notes: * corresponding author; # or § equal contribution.</span>
                 </div>
 
                 <!-- ─── 期刊论文容器 ─── -->
@@ -904,8 +1054,14 @@
                         </div>
                         <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1002/advs.78217" target="_blank" rel="noopener noreferrer">[55] A Compact and Fast Single-Spike TTFS Encoder With Ultralow Operating Voltage for Efficient Neuromorphic Fourier Transform</a></div>
-                            <div class="item-authors">Yang Wu#, Qi Wei#, Junfeng Zhang#, Lirou Su, Ning Mao, Beibei Huang, Jiaying Chen, Dian Huang, Shengzhong Feng, <span class="author-self">Yishu Zhang*</span>, Shuai Zhong*</div>
-                            <div class="item-meta"><span class="item-journal">Advanced Science</span>, 2026, 78217</div>
+                            <div class="item-authors">Yang Wu#, Qi Wei#, Junfeng Zhang#*, Lirou Su, Ning Mao, Beibei Huang, Jiaying Chen, Dian Huang, Shengzhong Feng, <span class="author-self">Yishu Zhang*</span>, Shuai Zhong*</div>
+                            <div class="item-meta"><span class="item-journal">Advanced Science</span>, 2026, e78217</div>
+                            <span class="item-badge">Published</span>
+                        </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1109/LED.2026.3724679" target="_blank" rel="noopener noreferrer">[0] Complementary Self-Selective Memristor for Intrinsic Differential Behavior</a></div>
+                            <div class="item-authors">Xuemeng Fan, Guobin Zhang, Zijian Wang, Zhejia Zhang, Qi Luo, Wenjue Zhou, Haoxiang Yu, Haoze Yu, Xiaolei Zhu, <span class="author-self">Yishu Zhang*</span></div>
+                            <div class="item-meta"><span class="item-journal">IEEE Electron Device Letters</span>, 2026, 47 (10), 2011–2014</div>
                             <span class="item-badge">Published</span>
                         </div>
                         <div class="paper-card">
@@ -934,8 +1090,8 @@
                         </div>
                         <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1016/j.device.2026.101207" target="_blank" rel="noopener noreferrer">[50] Silicon-compatible ferroelectric memristor for high-fidelity temporal computing</a></div>
-                            <div class="item-authors">Qian He, Youshui He, <span class="author-self">Yishu Zhang</span>, Hailiang Wang, et al.</div>
-                            <div class="item-meta"><span class="item-journal">Device</span>, 2026, 4 (6), 101207</div>
+                            <div class="item-authors">Qian He#, Youshui He#, <span class="author-self">Yishu Zhang*</span>, Hailiang Wang, Zhongyi Wang, Shuai Zhong, Haoran Xu, Jian Chai, Xi Wang, Kechao Tang, Fei Xue*, Yang Xu*, Bin Yu*</div>
+                            <div class="item-meta"><span class="item-journal">Device</span>, 2026, 4 (8), 101207</div>
                             <span class="item-badge">Published</span>
                         </div>
                         <div class="paper-card">
@@ -953,7 +1109,7 @@
                         <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1038/s41467-026-72428-2" target="_blank" rel="noopener noreferrer">[47] Artificial plateau neurons with in-situ spike-malleability for rhythmic quadrupedal locomotion</a></div>
                             <div class="item-authors">Hailiang Wang, <span class="author-self">Yishu Zhang*</span>, Qingao Chai, Qian He, Jiayang Hu, Yongqing Bai, Guanyu Liu, Zongwen Li, Jian Chai, Xin He, Mengze Zhao, Guodong Xue, Kaihui Liu, Yu Fu, Huajin Tang*, Yang Xu*, Bin Yu*</div>
-                            <div class="item-meta"><span class="item-journal">Nature Communications</span>, 2026</div>
+                            <div class="item-meta"><span class="item-journal">Nature Communications</span>, 2026, 17, 5801</div>
                             <span class="item-badge">Published</span>
                         </div>
                         <div class="paper-card">
@@ -965,11 +1121,11 @@
                         <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1109/TCASAI.2026.3666515" target="_blank" rel="noopener noreferrer">[45] RARPIM: A Robust and Adaptive 1FeFET-1T-1C based Compute-in-Memory Macro with Capacitor Reused Pipeline SAR ADC</a></div>
                             <div class="item-authors">Minghan Jiang, Rui Xiao, Xinran Li, Shuaiting Li, Xiaolei Zhu, <span class="author-self">Yishu Zhang</span>, Haibin Shen, Kejie Huang</div>
-                            <div class="item-meta"><span class="item-journal">IEEE Transactions on Circuits and Systems for Artificial Intelligence</span>, 2026</div>
+                            <div class="item-meta"><span class="item-journal">IEEE Transactions on Circuits and Systems for Artificial Intelligence</span>, 2026, 3 (4), 287–300</div>
                             <span class="item-badge">Published</span>
                         </div>
                         <div class="paper-card">
-                            <div class="item-title"><a href="https://doi.org/10.1016/j.mser.2026.101095" target="_blank" rel="noopener noreferrer">[44] Multifunctional nanomaterials, systems, and algorithms for neuromorphic computing applications: Autonomous systems and wearable robotics</a></div>
+                            <div class="item-title"><a href="https://doi.org/10.1016/j.mser.2025.101095" target="_blank" rel="noopener noreferrer">[44] Multifunctional nanomaterials, systems, and algorithms for neuromorphic computing applications: Autonomous systems and wearable robotics</a></div>
                             <div class="item-authors">Shao-Xiang Go, Qishen Wang, Yu Jiang, <span class="author-self">Yishu Zhang</span>, Desmond K. Loke</div>
                             <div class="item-meta"><span class="item-journal">Materials Science and Engineering: R: Reports</span>, 2026, 167, 101095</div>
                             <span class="item-badge">Published</span>
@@ -998,6 +1154,12 @@
                             <div class="item-meta"><span class="item-journal">InfoScience</span>, 2026, 3 (2), e70004</div>
                             <span class="item-badge">Published</span>
                         </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1016/j.device.2025.100988" target="_blank" rel="noopener noreferrer">[0] Stochastic self-rectifying memristor crossbar array as physical unclonable function for authentication and tamper-evident image security</a></div>
+                            <div class="item-authors">Guobin Zhang, Zijian Wang, Xuemeng Fan, Qi Luo, Pengtao Li, Zhejia Zhang, Kejie Huang, Yitao Ma, Yunyan Zhang, Dawei Gao, Bin Yu, Qing Wan*, Xiangshui Miao*, <span class="author-self">Yishu Zhang*</span></div>
+                            <div class="item-meta"><span class="item-journal">Device</span>, 2026, 4 (2), 100988</div>
+                            <span class="item-badge">Published</span>
+                        </div>
                     </div>
                     <!-- 2025 期刊 -->
                     <div id="journal-year-2025" class="journal-section" style="display: none;">
@@ -1009,8 +1171,8 @@
                         </div>                        <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1063/5.0283706" target="_blank" rel="noopener noreferrer">[39] Superior Rectification Self-Rectifying Memristors with Self-Recovery Capabilities Enabled by GaO<sub>x</sub>/InO<sub>x</sub> Heterostructures</a></div>
                             <div class="item-authors">Xuemeng Fan#, Zijian Wang#, Haoxiang Yu, Guobin Zhang, Pengtao Li, Zhejia Zhang, Xiaolei Zhu, <span class="author-self">Yishu Zhang*</span></div>
-                            <div class="item-meta"><span class="item-journal">Applied Physics Letters</span>, 2025</div>
-                            <span class="item-badge">Accepted</span>
+                            <div class="item-meta"><span class="item-journal">Applied Physics Letters</span>, 2025, 127 (19), 193501</div>
+                            <span class="item-badge">Published</span>
                         </div>                        <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1039/d5cs00251f" target="_blank" rel="noopener noreferrer">[38] All-in-one neuromorphic hardware with 2D material technology: Current status and future perspective</a></div>
                             <div class="item-authors">Guobin Zhang, Qi Luo, Jiacheng Yao, Shuai Zhong, Hua Wang*, Fei Xue*,Bin Yu, Kian Ping Loh*, <span class="author-self">Yishu Zhang*</span></div>
@@ -1019,13 +1181,8 @@
                         </div>                        <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1109/led.2025.3618257" target="_blank" rel="noopener noreferrer">[37] Topology-Aware Recognition Framework Based on Ultra-high On/Off Ratio Memristors for Handwritten Digit Recognition</a></div>
                             <div class="item-authors">Zijian Wang, Guobin Zhang, Xuemeng Fan, Pengtao Li, Zhejia Zhang, Shengpeng Xing, Baichen Zhu, Qing Wan*, <span class="author-self">Yishu Zhang*</span></div>
-                            <div class="item-meta"><span class="item-journal">IEEE Electron Device Letters</span>, 2025</div>
-                            <span class="item-badge">accepted</span>
-                        </div>                        <div class="paper-card">
-                            <div class="item-title"><a href="https://doi.org/10.1016/j.device.2025.100988" target="_blank" rel="noopener noreferrer">[36] Stochastic self-rectifying memristor crossbar array as physical unclonable function for authentication and tamper-evident image security</a></div>
-                            <div class="item-authors">Guobin Zhang, Zijian Wang, Xuemeng Fan, Qi Luo, Pengtao Li, Zhejia Zhang, Kejie Huang, Yitao Ma, Yunyan Zhang, Dawei Gao, Bin Yu, Qing Wan*, Xiangshui Miao*, <span class="author-self">Yishu Zhang*</span></div>
-                            <div class="item-meta"><span class="item-journal">Cell Device</span>, 2025</div>
-                            <span class="item-badge">under review</span>
+                            <div class="item-meta"><span class="item-journal">IEEE Electron Device Letters</span>, 2025, 46 (12), 2349–2352</div>
+                            <span class="item-badge">Published</span>
                         </div>                        <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1038/s41467-025-60970-4" target="_blank" rel="noopener noreferrer">[34] Self-rectifying memristors with high rectification ratio for attack-resilient autonomous driving systems</a></div>
                             <div class="item-authors">Guobin Zhang, Xuemeng Fan, Jie Wang, Zijian Wang, Zhejia Zhang, Pengtao Li, Yitao Ma, Kejie Huang, Bin Yu, Qing Wan*, Xiangshui Miao*, <span class="author-self">Yishu Zhang*</span></div>
@@ -1075,7 +1232,26 @@
                             <div class="item-authors">Xuemeng Fan, Anzhe Chen, Zongwen Li, Zhihao Gong, Zijian Wang, Guobin Zhang, Pengtao Li, Yang Xu, Hua Wang, Changhong Wang*, Xiaolei Zhu*, Rong Zhao, Bin Yu, <span class="author-self">Yishu Zhang*</span></div>
                             <div class="item-meta"><span class="item-journal">Advanced Materials</span>, 2025, 37 (6), 2411237</div>
                             <span class="item-badge">SCI, IF=27.4, Back Cover</span>
-                        </div>                    </div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1109/TCPMT.2025.3616638" target="_blank" rel="noopener noreferrer">[0] Hybrid Optimization for Computing-in-Memory Architectures: Addressing Device Variation and Stuck-At Faults With Progressive Quantization</a></div>
+                            <div class="item-authors">Rui Xiao, Xiaolei Zhu, <span class="author-self">Yishu Zhang</span>, Haibin Shen, Kejie Huang*</div>
+                            <div class="item-meta"><span class="item-journal">IEEE Transactions on Components, Packaging, and Manufacturing Technology</span>, 2025, 15 (11), 2290–2300</div>
+                            <span class="item-badge">Published</span>
+                        </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1109/TED.2025.3556407" target="_blank" rel="noopener noreferrer">[0] Systematic Study of Nickel Silicide Based on Wafer-Scale Electrical Testing in 12-in 55 nm CMOS Technology</a></div>
+                            <div class="item-authors">Weitong Zhang, Jianghong Wang, Yang Xu, Wenzhang Fang, Ran Tao, Xiaohui Yu, <span class="author-self">Yishu Zhang</span>, Zhiyuan Cheng, Yunyan Zhang*</div>
+                            <div class="item-meta"><span class="item-journal">IEEE Transactions on Electron Devices</span>, 2025, 72 (5), 2522–2529</div>
+                            <span class="item-badge">Published</span>
+                        </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.35848/1347-4065/adc8b0" target="_blank" rel="noopener noreferrer">[0] An ultra-low power SNN co-processor based on differential-pair SRAM and memristive memory with reconfigurable computing-in-memory array and coding scheme</a></div>
+                            <div class="item-authors">Yaolei Guo, Liangyao Deng, Jinxu Liu, Chenhao Tang, Yue Cheng, Wenrui Chen, Ping Ouyang, <span class="author-self">Yishu Zhang</span>, Yongpeng Cheng*, Yitao Ma*</div>
+                            <div class="item-meta"><span class="item-journal">Japanese Journal of Applied Physics</span>, 2025, 64, 04SP53</div>
+                            <span class="item-badge">Published</span>
+                        </div>
+                    </div>
                     <!-- 2024 期刊 -->
                     <div id="journal-year-2024" class="journal-section" style="display: none;">
                         <div class="paper-card">
@@ -1138,7 +1314,14 @@
                             <div class="item-authors">Zijian Wang, Yixian Song, Guobin Zhang, Qi Luo, Kai Xu, Dawei Gao, Bin Yu, Desmond Loke, Shuai Zhong*, <span class="author-self">Yishu Zhang*</span></div>
                             <div class="item-meta"><span class="item-journal">International Journal of Extreme Manufacturing</span>, 2024, 6, 032006</div>
                             <span class="item-badge">SCI, IF=16.1</span>
-                        </div>                    </div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1021/acsnano.3c09250" target="_blank" rel="noopener noreferrer">[0] In-Plane Ferrielectric Order in van der Waals β′-In<sub>2</sub>Se<sub>3</sub></a></div>
+                            <div class="item-authors">Lin Wang#, Xin Zhou#, Mengyao Su#, <span class="author-self">Yishu Zhang</span>, Runlai Li, Rongrong Zhang, Xiao Wu, Zhenyue Wu, Walter P. D. Wong, Qing-Hua Xu, Qian He, Kian Ping Loh*</div>
+                            <div class="item-meta"><span class="item-journal">ACS Nano</span>, 2024, 18 (1), 809–818</div>
+                            <span class="item-badge">Published</span>
+                        </div>
+                    </div>
                     <!-- 2023 期刊 -->
                     <div id="journal-year-2023" class="journal-section" style="display: none;">
                         <div class="paper-card">
@@ -1188,6 +1371,21 @@
                             <div class="item-meta"><span class="item-journal">Nano Lett.</span>, 2021, 21(20), 8800-8807</div>
                             <span class="item-badge">SCI, IF=9.6</span>
                         </div>                    </div>
+                    <!-- 2020 期刊 -->
+                    <div id="journal-year-2020" class="journal-section" style="display: none;">
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1002/adfm.202004609" target="_blank" rel="noopener noreferrer">[0] Exploring Ferroelectric Switching in α-In<sub>2</sub>Se<sub>3</sub> for Neuromorphic Computing</a></div>
+                            <div class="item-authors">Lin Wang, Xiaojie Wang, <span class="author-self">Yishu Zhang</span>, Runlai Li, Teng Ma, Kenji Leng, Zongxiang Chen, Ibnelwaleed Abdelwahab, Kian Ping Loh*</div>
+                            <div class="item-meta"><span class="item-journal">Advanced Functional Materials</span>, 2020, 30 (45), 2004609</div>
+                            <span class="item-badge">Published</span>
+                        </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1021/acsnano.0c03869" target="_blank" rel="noopener noreferrer">[0] In-Plane Ferroelectric Tin Monosulfide and Its Application in a Ferroelectric Analog Synaptic Device</a></div>
+                            <div class="item-authors">Ki Chang Kwon, <span class="author-self">Yishu Zhang</span>, Lin Wang, Wei Yu, Xiaojie Wang, In-Hyeok Park, Hwa Seob Choi, Teng Ma, Ziyu Zhu, Bingbing Tian, Chenliang Su, Kian Ping Loh*</div>
+                            <div class="item-meta"><span class="item-journal">ACS Nano</span>, 2020, 14 (6), 7628–7638</div>
+                            <span class="item-badge">Published</span>
+                        </div>
+                    </div>
                     <!-- 2019 期刊 -->
                     <div id="journal-year-2019" class="journal-section" style="display: none;">
                         <div class="paper-card">
@@ -1220,6 +1418,11 @@
                 <div id="conference-container" class="item-list-wrapper" style="display: none;">
                     <!-- 2026 会议 -->
                     <div id="conf-year-2026" class="conf-section">
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1109/NANO67986.2026.11667587" target="_blank" rel="noopener noreferrer">[0] Energy Band-Engineered Defect-Mediated Self-Rectification in Single-Layer IGZO Memristors for Terabit-Scale Passive Arrays</a></div>
+                            <div class="item-authors">Haoze Yu, Xuemeng Fan, Zijian Wang, Baichen Zhu, Jie Wang, <span class="author-self">Yishu Zhang*</span></div>
+                            <div class="item-meta">2026 IEEE 26th International Conference on Nanotechnology (NANO), pp. 584–587</div>
+                        </div>
                         <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1109/CSTIC68613.2026.11537966" target="_blank" rel="noopener noreferrer">[29] Silicon-Based Artificial Hetero-Synapses with Photo-Inhibition</a></div>
                             <div class="item-authors">Qian He, Youshui He, Hailiang Wang, <span class="author-self">Yishu Zhang</span>, Yang Xu, Bin Yu</div>
@@ -1259,7 +1462,18 @@
                             <div class="item-title"><a href="https://doi.org/10.1109/esserc66193.2025.11213955" target="_blank" rel="noopener noreferrer">[22] Self-Selective Memristors for Real-Time Wireless Communication Encryption System with Ultra-Low Bit Error Rate</a></div>
                             <div class="item-authors">Guobin Zhang, Zijian Wang, Xuemeng Fan, Yitao Ma, Bin Yu, Qing Wan*, <span class="author-self">Yishu Zhang*</span></div>
                             <div class="item-meta">2025 IEEE European Solid-State Electronics Research Conference (ESSERC)</div>
-                        </div>                        <div class="paper-card">
+                        </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1109/NVMSA66678.2025.00017" target="_blank" rel="noopener noreferrer">[0] Memristors with Tunable Analog States for Enhanced Accuracy Neuromorphic Computing</a></div>
+                            <div class="item-authors">Xuemeng Fan, Guobin Zhang, Zijian Wang, Qi Luo, <span class="author-self">Yishu Zhang*</span></div>
+                            <div class="item-meta">2025 IEEE 14th Non-Volatile Memory Systems and Applications Symposium (NVMSA), pp. 54–56</div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="item-title"><a href="https://doi.org/10.1109/NVMSA66678.2025.00009" target="_blank" rel="noopener noreferrer">[0] Low-Power Switching of Dual-Layer Nonvolatile Resistive Memory</a></div>
+                            <div class="item-authors">Pengtao Li, Zhejia Zhang, Zijian Wang, Guobin Zhang, Xuemeng Fan, Shengpeng Xing, <span class="author-self">Yishu Zhang*</span></div>
+                            <div class="item-meta">2025 IEEE 14th Non-Volatile Memory Systems and Applications Symposium (NVMSA), pp. 7–11</div>
+                        </div>
+                        <div class="paper-card">
                             <div class="item-title"><a href="https://doi.org/10.1109/isset66828.2025.11185041" target="_blank" rel="noopener noreferrer">[21] Emulating Short-Term Plasticity with High Performance Self-Rectifying Volatile Memristor</a></div>
                             <div class="item-authors">Xiangyang Zhang, Zhejia Zhang, Baichen Zhu, Haoze Yu, Jie Wang, <span class="author-self">Yishu Zhang*</span></div>
                             <div class="item-meta">2025 4th International Symposium on Semiconductor and Electronic Technology (ISSET)</div>
@@ -1357,48 +1571,100 @@
                 <h2 class="section-title">
                     <span class="trans-zh">发明专利</span><span class="trans-en">Patents</span>
                 </h2>
+                <div class="intro-text">
+                    <p class="trans-zh">以下仅列出专利登记表中状态为“已下证”的授权专利；美国同族专利在对应中国专利项下合并展示。</p>
+                    <p class="trans-en">Only patents marked as granted in the patent register are listed; granted U.S. family patents are grouped with their corresponding Chinese patents.</p>
+                </div>
                 <div class="item-list-wrapper">
                     <div class="patent-card">
                         <div class="item-title">
-                            <span class="trans-zh">一种三端忆阻器神经元器件</span>
-                            <span class="trans-en">A Three-Terminal Memristive Neuronic Device</span>
+                            <span class="trans-zh">一种基于超高开关比忆阻器驱动的片上图像识别方法</span>
+                            <span class="trans-en">On-Chip Image Recognition Method Driven by an Ultra-High-On/Off-Ratio Memristor</span>
                         </div>
                         <div class="item-authors">
-                            <span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，汪华</span>
-                            <span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Hua Wang</span>
+                            <span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，王字健，张国滨，凡雪蒙</span>
+                            <span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Zijian Wang, Guobin Zhang, Xuemeng Fan</span>
                         </div>
-                        <div class="item-meta"><span class="trans-zh">专利号：</span><span class="trans-en">Patent No.: </span>CN217443887U</div>
+                        <div class="item-meta"><span class="trans-zh">申请号：</span><span class="trans-en">Application No.: </span>2025111348350 · <span class="trans-zh">已下证，授权公告号与授权日待登记</span><span class="trans-en">Granted; grant number and date pending registration</span></div>
+                        <span class="status-badge status-granted"><span class="trans-zh">已授权</span><span class="trans-en">Granted</span></span>
+                    </div>
+                    <div class="patent-card">
+                        <div class="item-title">
+                            <span class="trans-zh">基于1T1R的真随机数生成器电路及其生成随机数的方法</span>
+                            <span class="trans-en">1T1R-Based True Random Number Generator Circuit and Random Number Generation Method</span>
+                        </div>
+                        <div class="item-authors">
+                            <span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，罗琪，张国滨，王杰</span>
+                            <span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Qi Luo, Guobin Zhang, Jie Wang</span>
+                        </div>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN120335762B · <span class="trans-zh">授权日：2025-07-30</span><span class="trans-en">Granted: 2025-07-30</span></div>
                         <span class="status-badge status-granted">
                             <span class="trans-zh">已授权</span><span class="trans-en">Granted</span>
                         </span>
                     </div>
                     <div class="patent-card">
                         <div class="item-title">
-                            <span class="trans-zh">多模态存算一体阵列结构及芯片</span>
-                            <span class="trans-en">Multi-modal In-Memory Computing Array Structure and Chip</span>
+                            <span class="trans-zh">一种Sigmoid激活函数的存算一体电路</span>
+                            <span class="trans-en">In-Memory Computing Circuit Implementing a Sigmoid Activation Function</span>
                         </div>
                         <div class="item-authors">
-                            <span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，许凯，汪华，凡雪蒙</span>
-                            <span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Kai Xu, Hua Wang, Xuemeng Fan</span>
+                            <span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，张国滨，凡雪蒙，李彭涛</span>
+                            <span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Guobin Zhang, Xuemeng Fan, Pengtao Li</span>
                         </div>
-                        <div class="item-meta"><span class="trans-zh">专利号：</span><span class="trans-en">Patent No.: </span>CN115358380B</div>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN117077747B · <span class="trans-zh">授权日：2025-07-25</span><span class="trans-en">Granted: 2025-07-25</span></div>
                         <span class="status-badge status-granted">
                             <span class="trans-zh">已授权</span><span class="trans-en">Granted</span>
                         </span>
                     </div>
                     <div class="patent-card">
                         <div class="item-title">
-                            <span class="trans-zh">一种基于二氧化钨的自整流忆阻器及其制备方法</span>
-                            <span class="trans-en">A Tungsten Dioxide Based Self-Rectifying Memristor and Its Fabrication Method</span>
+                            <span class="trans-zh">具有dropout功能的忆阻器件、忆阻器件阵列及制造方法</span>
+                            <span class="trans-en">Memristive Device and Array with Dropout Function and Fabrication Method</span>
                         </div>
                         <div class="item-authors">
-                            <span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，王字健</span>
-                            <span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Zijian Wang</span>
+                            <span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，凡雪蒙</span>
+                            <span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Xuemeng Fan</span>
                         </div>
-                        <div class="item-meta"><span class="trans-zh">申请号：</span><span class="trans-en">App. No.: </span>202410123456.7</div>
-                        <span class="status-badge status-pending">
-                            <span class="trans-zh">公开实审</span><span class="trans-en">Pending</span>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN115472741B · <span class="trans-zh">授权日：2025-07-25</span><span class="trans-en">Granted: 2025-07-25</span></div>
+                        <span class="status-badge status-granted">
+                            <span class="trans-zh">已授权</span><span class="trans-en">Granted</span>
                         </span>
+                    </div>
+                    <div class="patent-card">
+                        <div class="item-title"><span class="trans-zh">一种物理不可克隆函数在自整流忆阻器阵列中的实现方法</span><span class="trans-en">Method for Implementing a Physical Unclonable Function in a Self-Rectifying Memristor Array</span></div>
+                        <div class="item-authors"><span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，张国滨，王字健，凡雪蒙，李彭涛</span><span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Guobin Zhang, Zijian Wang, Xuemeng Fan, Pengtao Li</span></div>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN118709238B · <span class="trans-zh">授权日：2025-02-07</span><span class="trans-en">Granted: 2025-02-07</span></div>
+                        <span class="status-badge status-granted"><span class="trans-zh">已授权</span><span class="trans-en">Granted</span></span>
+                    </div>
+                    <div class="patent-card">
+                        <div class="item-title"><span class="trans-zh">一种兴奋-抑制神经形态晶体管、制作方法及工作方法</span><span class="trans-en">Excitatory-Inhibitory Neuromorphic Transistor, Fabrication Method and Operating Method</span></div>
+                        <div class="item-authors"><span class="trans-zh">发明人：陈安哲，俞滨，<span class="author-self">张亦舒</span>，李菡茜，胡加杨</span><span class="trans-en">Inventors: Anzhe Chen, Bin Yu, <span class="author-self">Yishu Zhang</span>, Hanxi Li, Jiayang Hu</span></div>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN115605021B · <span class="trans-zh">授权日：2025-03-25</span><span class="trans-en">Granted: 2025-03-25</span></div>
+                        <span class="status-badge status-granted"><span class="trans-zh">已授权</span><span class="trans-en">Granted</span></span>
+                    </div>
+                    <div class="patent-card">
+                        <div class="item-title"><span class="trans-zh">一种双熵源物理不可克隆函数抗攻击性的确定方法及装置</span><span class="trans-en">Method and Device for Determining the Attack Resistance of a Dual-Entropy-Source Physical Unclonable Function</span></div>
+                        <div class="item-authors"><span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，张国滨，罗琪，王字健</span><span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Guobin Zhang, Qi Luo, Zijian Wang</span></div>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN118094654B · <span class="trans-zh">授权日：2024-07-19</span><span class="trans-en">Granted: 2024-07-19</span></div>
+                        <span class="status-badge status-granted"><span class="trans-zh">已授权</span><span class="trans-en">Granted</span></span>
+                    </div>
+                    <div class="patent-card">
+                        <div class="item-title"><span class="trans-zh">一种感光神经元晶体管及其制备方法、使用方法</span><span class="trans-en">Photosensitive Neuron Transistor, Fabrication Method and Use Method</span></div>
+                        <div class="item-authors"><span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，凡雪蒙，汪华，许凯</span><span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Xuemeng Fan, Hua Wang, Kai Xu</span></div>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN115148845B · <span class="trans-zh">授权日：2023-06-27</span><span class="trans-en">Granted: 2023-06-27</span></div>
+                        <span class="status-badge status-granted"><span class="trans-zh">已授权</span><span class="trans-en">Granted</span></span>
+                    </div>
+                    <div class="patent-card">
+                        <div class="item-title"><span class="trans-zh">低功耗紧凑型Relu激活函数神经元电路</span><span class="trans-en">Low-Power Compact ReLU Activation-Function Neuron Circuit</span></div>
+                        <div class="item-authors"><span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，凡雪蒙，王字健</span><span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Xuemeng Fan, Zijian Wang</span></div>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN115688897B · <span class="trans-zh">授权日：2023-03-31 · 美国同族专利已下证（授权信息待登记）</span><span class="trans-en">Granted: 2023-03-31 · U.S. family patent granted (details pending registration)</span></div>
+                        <span class="status-badge status-granted"><span class="trans-zh">已授权</span><span class="trans-en">Granted</span></span>
+                    </div>
+                    <div class="patent-card">
+                        <div class="item-title"><span class="trans-zh">一种多模态存算一体阵列结构、芯片</span><span class="trans-en">Multimodal In-Memory Computing Array Structure and Chip</span></div>
+                        <div class="item-authors"><span class="trans-zh">发明人：<span class="author-self">张亦舒</span>，许凯，汪华，凡雪蒙</span><span class="trans-en">Inventors: <span class="author-self">Yishu Zhang</span>, Kai Xu, Hua Wang, Xuemeng Fan</span></div>
+                        <div class="item-meta"><span class="trans-zh">授权公告号：</span><span class="trans-en">Grant No.: </span>CN115358380B · <span class="trans-zh">授权日：2023-02-24 · 美国同族专利已下证（授权信息待登记）</span><span class="trans-en">Granted: 2023-02-24 · U.S. family patent granted (details pending registration)</span></div>
+                        <span class="status-badge status-granted"><span class="trans-zh">已授权</span><span class="trans-en">Granted</span></span>
                     </div>
                 </div>
             </section>
@@ -1420,40 +1686,93 @@
 
                 <div class="project-grid" id="projects-container">
                     <div class="project-card" data-category="nsfc">
-                        <div class="item-title">
-                            <span class="trans-zh">国家自然科学基金青年科学基金项目</span>
-                            <span class="trans-en">National Natural Science Foundation of China (NSFC)</span>
-                        </div>
-                        <div class="item-meta">
-                            <span class="trans-zh">项目名称：基于嵌入式自整流忆阻器的低功耗高密度存算一体阵列研究</span>
-                            <span class="trans-en">Project: Research on Low-Power High-Density In-Memory Computing Arrays Based on Embedded Self-Rectifying Memristors</span>
-                        </div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2023.01 - 2025.12</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
-                    </div>
-                    <div class="project-card" data-category="provincial">
-                        <div class="item-title">
-                            <span class="trans-zh">浙江省自然科学基金重大项目</span>
-                            <span class="trans-en">Major Project of Natural Science Foundation of Zhejiang Province</span>
-                        </div>
-                        <div class="item-meta">
-                            <span class="trans-zh">项目名称：面向边缘智能的高性能忆阻类脑计算芯片关键技术研究</span>
-                            <span class="trans-en">Project: Key Technologies of High-Performance Memristive Neuromorphic Computing Chips for Edge Intelligence</span>
-                        </div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2022.01 - 2024.12</div>
+                        <div class="item-title"><span class="trans-zh">国家重点研发计划青年科学家项目</span><span class="trans-en">National Key R&amp;D Program Young Scientist Project</span></div>
+                        <div class="item-meta"><span class="trans-zh">面向红外感知的感算异构集成类脑视觉芯片</span><span class="trans-en">Heterogeneously Integrated Neuromorphic Vision Chip for Infrared Sensing and Computing</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.10–2029.09</div>
                         <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
                     </div>
                     <div class="project-card" data-category="enterprise">
-                        <div class="item-title">
-                            <span class="trans-zh">企业横向研发课题</span>
-                            <span class="trans-en">Industrial Collaborative R&D Project</span>
-                        </div>
-                        <div class="item-meta">
-                            <span class="trans-zh">项目名称：面向特定领域应用的高可靠非易失存储芯片工艺开发</span>
-                            <span class="trans-en">Project: Process Development of High-Reliability Non-Volatile Memory Chips for Domain-Specific Applications</span>
-                        </div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2023.06 - 2025.06</div>
+                        <div class="item-title"><span class="trans-zh">浙大科创—常淳科技创新联合实验室</span><span class="trans-en">ZJU Innovation Center–Changchun Technology Joint Innovation Laboratory</span></div>
+                        <div class="item-meta"><span class="trans-zh">面向AI服务器应用的高性能存储器</span><span class="trans-en">High-Performance Memory for AI Server Applications</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.09–2029.10</div>
                         <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                    </div>
+                    <div class="project-card" data-category="nsfc">
+                        <div class="item-title"><span class="trans-zh">某基金重点项目课题</span><span class="trans-en">Key Project Topic of a Certain Fund</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.06–2029.05</div>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                    </div>
+                    <div class="project-card" data-category="provincial">
+                        <div class="item-title"><span class="trans-zh">浙江省自然科学基金重点项目</span><span class="trans-en">Key Project of the Natural Science Foundation of Zhejiang Province</span></div>
+                        <div class="item-meta"><span class="trans-zh">面向小样本学习的忆阻神经网络突触计算核心研究</span><span class="trans-en">Core Synaptic Computing for Memristive Neural Networks toward Few-Shot Learning</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.01–2028.12</div>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                    </div>
+                    <div class="project-card" data-category="nsfc">
+                        <div class="item-title"><span class="trans-zh">国家自然科学基金重点项目</span><span class="trans-en">Key Project of the National Natural Science Foundation of China</span></div>
+                        <div class="item-meta"><span class="trans-zh">IGZO铁电栅/浮栅晶体管阵列及其多模态智能感知应用</span><span class="trans-en">IGZO Ferroelectric-Gate/Floating-Gate Transistor Arrays and Multimodal Intelligent Sensing Applications</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.01–2029.12</div>
+                        <span class="item-badge"><span class="trans-zh">课题负责人</span><span class="trans-en">Task Lead</span></span>
+                    </div>
+                    <div class="project-card" data-category="provincial">
+                        <div class="item-title"><span class="trans-zh">苏州实验室开放项目探索课题</span><span class="trans-en">Suzhou Laboratory Open Research Exploratory Project</span></div>
+                        <div class="item-meta"><span class="trans-zh">基于单晶体管铁电突触器件实现的DropConnect</span><span class="trans-en">DropConnect Implemented with Single-Transistor Ferroelectric Synaptic Devices</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025.01–2026.12</div>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                    </div>
+                    <div class="project-card" data-category="provincial">
+                        <div class="item-title"><span class="trans-zh">浙大集成电路学院“创芯计划”开放课题专项</span><span class="trans-en">“Chip Innovation Program” Open Project, School of Integrated Circuits, ZJU</span></div>
+                        <div class="item-meta"><span class="trans-zh">基于55 nm CMOS的高密度三维阻变存储器</span><span class="trans-en">High-Density 3D Resistive Memory Based on 55 nm CMOS</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025.01–2025.12</div>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                    </div>
+                    <div class="project-card" data-category="provincial">
+                        <div class="item-title"><span class="trans-zh">杭州城西科创大走廊创新发展专项资金</span><span class="trans-en">Hangzhou West Science and Technology Innovation Corridor Development Program</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2024.01–2025.12</div>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                    </div>
+                    <div class="project-card" data-category="nsfc">
+                        <div class="item-title"><span class="trans-zh">国家自然科学基金青年基金项目</span><span class="trans-en">National Natural Science Foundation of China Young Scientists Fund</span></div>
+                        <div class="item-meta"><span class="trans-zh">用于实现忆阻神经网络dropout功能的自选择突触器件研究</span><span class="trans-en">Self-Selective Synaptic Devices for Dropout in Memristive Neural Networks</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2023.01–2025.12</div>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                    </div>
+                    <div class="project-card" data-category="nsfc">
+                        <div class="item-title"><span class="trans-zh">2022年国家重点研发计划</span><span class="trans-en">2022 National Key R&amp;D Program</span></div>
+                        <div class="item-meta"><span class="trans-zh">高可靠工艺技术研究设施体系</span><span class="trans-en">High-Reliability Process Technology Research Facility System</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2022.10–2025.09</div>
+                        <span class="item-badge"><span class="trans-zh">项目骨干</span><span class="trans-en">Core Member</span></span>
+                    </div>
+                    <div class="project-card" data-category="provincial">
+                        <div class="item-title"><span class="trans-zh">2022年浙江省自然科学基金重大项目</span><span class="trans-en">2022 Major Project of the Natural Science Foundation of Zhejiang Province</span></div>
+                        <div class="item-meta"><span class="trans-zh">后摩尔硅基异质集成神经形态计算关键技术</span><span class="trans-en">Key Technologies for Post-Moore Silicon-Based Heterogeneous Integrated Neuromorphic Computing</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2023.01–2025.12</div>
+                        <span class="item-badge"><span class="trans-zh">项目骨干</span><span class="trans-en">Core Member</span></span>
+                    </div>
+                    <div class="project-card" data-category="enterprise">
+                        <div class="item-title"><span class="trans-zh">数据库数据保全技术咨询</span><span class="trans-en">Database Data Preservation Technical Consulting</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2024-12-20–2025-04-01</div>
+                        <span class="item-badge"><span class="trans-zh">企业横向</span><span class="trans-en">Industrial</span></span>
+                    </div>
+                    <div class="project-card" data-category="enterprise">
+                        <div class="item-title"><span class="trans-zh">一种高速斩拌机的研发</span><span class="trans-en">Development of a High-Speed Bowl Cutter</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025-04-05–2026-04-04</div>
+                        <span class="item-badge"><span class="trans-zh">企业横向</span><span class="trans-en">Industrial</span></span>
+                    </div>
+                    <div class="project-card" data-category="enterprise">
+                        <div class="item-title"><span class="trans-zh">智能颜色实验室物料管理系统</span><span class="trans-en">Intelligent Color Laboratory Material Management System</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025-10-01–2026-09-30</div>
+                        <span class="item-badge"><span class="trans-zh">企业横向</span><span class="trans-en">Industrial</span></span>
+                    </div>
+                    <div class="project-card" data-category="enterprise">
+                        <div class="item-title"><span class="trans-zh">适配国产AI算力的三维堆叠高带宽内存关键工艺开发</span><span class="trans-en">Key Process Development of 3D-Stacked High-Bandwidth Memory for Domestic AI Computing Platforms</span></div>
+                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026-05-10–2027-05-09</div>
+                        <span class="item-badge"><span class="trans-zh">企业横向</span><span class="trans-en">Industrial</span></span>
+                    </div>
+                    <div class="project-card" data-category="enterprise">
+                        <div class="item-title"><span class="trans-zh">其他企业横向合作</span><span class="trans-en">Other Industrial Collaborations</span></div>
+                        <div class="item-meta"><span class="trans-zh">另参与企业横向课题2项；项目名称、合作单位及具体周期不公开。</span><span class="trans-en">Participated in two additional industry-sponsored projects; project titles, partners and detailed periods are not disclosed.</span></div>
+                        <span class="item-badge"><span class="trans-zh">参与</span><span class="trans-en">Participant</span></span>
                     </div>
                 </div>
             </section>
@@ -1634,6 +1953,25 @@
 
         // 6. 滚动监听
         document.addEventListener('DOMContentLoaded', function() {
+            // 根据当前 DOM 中的实际条目自动连续编号，避免后续补录历史论文时出现重复或断号。
+            function renumberPublications(containerId) {
+                const links = document.querySelectorAll(`#${containerId} .paper-card .item-title a`);
+                let number = links.length;
+                links.forEach(link => {
+                    const firstNode = link.firstChild;
+                    const prefix = `[${number}] `;
+                    if (firstNode && firstNode.nodeType === Node.TEXT_NODE) {
+                        firstNode.nodeValue = firstNode.nodeValue.replace(/^\[\d+\]\s*/, prefix);
+                    } else {
+                        link.insertBefore(document.createTextNode(prefix), link.firstChild);
+                    }
+                    number -= 1;
+                });
+            }
+
+            renumberPublications('journal-container');
+            renumberPublications('conference-container');
+
             const sections = document.querySelectorAll('.section-block');
             const navLinks = document.querySelectorAll('.sidebar-nav a');
 
