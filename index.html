@@ -565,13 +565,15 @@
         }
 
         .status-badge {
-            position: absolute;
-            top: 18px;
-            right: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-size: 12px;
-            padding: 3px 10px;
+            line-height: 1;
+            padding: 5px 10px;
             border-radius: 12px;
-            font-weight: 500;
+            font-weight: 600;
+            white-space: nowrap;
         }
         .status-granted {
             background-color: #dcfce7;
@@ -585,11 +587,163 @@
         .project-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 16px;
+            gap: 10px;
+            counter-reset: project-card;
+        }
+
+        /* ─── 紧凑编号卡片：科研项目 ─── */
+        .project-card {
+            counter-increment: project-card;
+            display: grid;
+            grid-template-columns: auto auto minmax(180px, 1fr);
+            grid-template-areas:
+                "index role time"
+                "title title title"
+                "topic topic topic";
+            align-items: center;
+            column-gap: 10px;
+            row-gap: 7px;
+            padding: 14px 18px;
+        }
+
+        .project-card::before {
+            grid-area: index;
+            content: "P" counter(project-card, decimal-leading-zero);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 42px;
+            height: 25px;
+            padding: 0 8px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, var(--primary-color), #3284cf);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            font-variant-numeric: tabular-nums;
+            box-sizing: border-box;
+        }
+
+        .project-card .item-badge {
+            grid-area: role;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 25px;
+            margin: 0;
+            padding: 4px 10px;
+            border-radius: 7px;
+            white-space: nowrap;
+        }
+
+        .project-card .item-authors {
+            grid-area: time;
+            justify-self: end;
+            margin: 0;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            line-height: 1.25;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .project-card .item-title {
+            grid-area: title;
+            margin: 1px 0 0;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .project-card .item-meta {
+            grid-area: topic;
+            margin: -1px 0 0;
+            padding-left: 52px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* ─── 紧凑编号卡片：发明专利 ─── */
+        #patents .item-list-wrapper {
+            gap: 10px;
+            counter-reset: patent-card;
+        }
+
+        .patent-card {
+            counter-increment: patent-card;
+            display: grid;
+            grid-template-columns: auto auto minmax(220px, 1fr);
+            grid-template-areas:
+                "index status record"
+                "title title title"
+                "authors authors authors";
+            align-items: center;
+            column-gap: 10px;
+            row-gap: 7px;
+            padding: 14px 18px;
+        }
+
+        .patent-card::before {
+            grid-area: index;
+            content: "PT" counter(patent-card, decimal-leading-zero);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 48px;
+            height: 25px;
+            padding: 0 8px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #0f766e, #14a38f);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            font-variant-numeric: tabular-nums;
+            box-sizing: border-box;
+        }
+
+        .patent-card .status-badge {
+            grid-area: status;
+            position: static;
+            justify-self: start;
+            min-height: 25px;
+            border-radius: 7px;
+        }
+
+        .patent-card .item-meta {
+            grid-area: record;
+            justify-self: end;
+            margin: 0;
+            color: #64748b;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            line-height: 1.3;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
         }
 
         .patent-card .item-title {
-            padding-right: 90px;
+            grid-area: title;
+            margin: 1px 0 0;
+            padding-right: 0;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .patent-card .item-authors {
+            grid-area: authors;
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.4;
         }
 
         /* 教育工作经历 */
@@ -725,17 +879,64 @@
                 grid-template-columns: 1fr;
             }
 
-            .patent-card .item-title {
-                padding-right: 0;
-                margin-top: 26px;
-            }
-
             .lang-switch-fab {
                 bottom: auto;
                 top: 15px;
                 right: 15px;
                 padding: 8px 14px;
                 font-size: 12px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .project-card,
+            .patent-card {
+                padding: 13px 14px;
+            }
+
+            .project-card {
+                grid-template-columns: auto 1fr;
+                grid-template-areas:
+                    "index role"
+                    "time time"
+                    "title title"
+                    "topic topic";
+                column-gap: 8px;
+                row-gap: 7px;
+            }
+
+            .project-card .item-badge {
+                justify-self: start;
+            }
+
+            .project-card .item-authors {
+                justify-self: stretch;
+                text-align: left;
+                white-space: normal;
+            }
+
+            .project-card .item-meta {
+                padding-left: 0;
+            }
+
+            .patent-card {
+                grid-template-columns: auto 1fr;
+                grid-template-areas:
+                    "index status"
+                    "record record"
+                    "title title"
+                    "authors authors";
+                column-gap: 8px;
+                row-gap: 7px;
+            }
+
+            .patent-card .item-meta {
+                justify-self: stretch;
+                padding: 4px 9px;
+                border-radius: 7px;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                text-align: left;
             }
         }
     </style>
@@ -1748,22 +1949,22 @@
                     <div class="project-card" data-category="enterprise">
                         <div class="item-title"><span class="trans-zh">数据库数据保全技术咨询</span><span class="trans-en">Database Data Preservation Technical Consulting</span></div>
                         <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2024-12-20–2025-04-01</div>
-                        <span class="item-badge"><span class="trans-zh">企业横向</span><span class="trans-en">Industrial</span></span>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
                     </div>
                     <div class="project-card" data-category="enterprise">
                         <div class="item-title"><span class="trans-zh">一种高速斩拌机的研发</span><span class="trans-en">Development of a High-Speed Bowl Cutter</span></div>
                         <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025-04-05–2026-04-04</div>
-                        <span class="item-badge"><span class="trans-zh">企业横向</span><span class="trans-en">Industrial</span></span>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
                     </div>
                     <div class="project-card" data-category="enterprise">
                         <div class="item-title"><span class="trans-zh">智能颜色实验室物料管理系统</span><span class="trans-en">Intelligent Color Laboratory Material Management System</span></div>
                         <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025-10-01–2026-09-30</div>
-                        <span class="item-badge"><span class="trans-zh">企业横向</span><span class="trans-en">Industrial</span></span>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
                     </div>
                     <div class="project-card" data-category="enterprise">
                         <div class="item-title"><span class="trans-zh">适配国产AI算力的三维堆叠高带宽内存关键工艺开发</span><span class="trans-en">Key Process Development of 3D-Stacked High-Bandwidth Memory for Domestic AI Computing Platforms</span></div>
                         <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026-05-10–2027-05-09</div>
-                        <span class="item-badge"><span class="trans-zh">企业横向</span><span class="trans-en">Industrial</span></span>
+                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
                     </div>
                     <div class="project-card" data-category="enterprise">
                         <div class="item-title"><span class="trans-zh">隔离芯片高耐压电容器件关键技术研究</span><span class="trans-en">Key Technologies of High-Voltage Capacitor Devices for Isolation Chips</span></div>
