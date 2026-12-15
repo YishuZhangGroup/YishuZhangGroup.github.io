@@ -586,88 +586,122 @@
 
         .project-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 12px;
             counter-reset: project-card;
         }
 
         /* ─── 紧凑编号卡片：科研项目 ─── */
         .project-card {
             counter-increment: project-card;
-            display: grid;
-            grid-template-columns: auto auto minmax(180px, 1fr);
-            grid-template-areas:
-                "index role time"
-                "title title title"
-                "topic topic topic";
-            align-items: center;
-            column-gap: 10px;
-            row-gap: 7px;
-            padding: 14px 18px;
+            display: block;
+            padding: 13px 16px;
+            border-left: 3px solid #dbeafe;
         }
 
-        .project-card::before {
-            grid-area: index;
+        .project-card-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            margin-bottom: 8px;
+        }
+
+        .project-index::before {
             content: "P" counter(project-card, decimal-leading-zero);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 42px;
-            height: 25px;
-            padding: 0 8px;
-            border-radius: 7px;
+            min-width: 40px;
+            height: 24px;
+            padding: 0 7px;
+            border-radius: 6px;
             background: linear-gradient(135deg, var(--primary-color), #3284cf);
             color: #fff;
             font-family: 'Inter', sans-serif;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             font-variant-numeric: tabular-nums;
             box-sizing: border-box;
         }
 
-        .project-card .item-badge {
-            grid-area: role;
+        .project-role {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 25px;
-            margin: 0;
-            padding: 4px 10px;
-            border-radius: 7px;
+            min-height: 24px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: rgba(0, 86, 179, 0.08);
+            color: var(--primary-color);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
             white-space: nowrap;
         }
 
-        .project-card .item-authors {
-            grid-area: time;
-            justify-self: end;
-            margin: 0;
-            padding: 4px 10px;
-            border-radius: 7px;
+        .project-role.role-lead {
+            background: #f3e8ff;
+            color: #7e22ce;
+        }
+
+        .project-role.role-core {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .project-role.role-participant {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .project-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+            padding: 3px 8px;
+            border-radius: 6px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             color: #64748b;
             font-family: 'Inter', sans-serif;
-            font-size: 12px;
-            line-height: 1.25;
+            font-size: 11px;
+            line-height: 1;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
 
-        .project-card .item-title {
-            grid-area: title;
-            margin: 1px 0 0;
-            font-size: 15px;
-            line-height: 1.4;
+        .project-time i {
+            color: var(--primary-color);
+            font-size: 10px;
         }
 
-        .project-card .item-meta {
-            grid-area: topic;
-            margin: -1px 0 0;
-            padding-left: 52px;
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.4;
+        .project-card-content {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 3px 6px;
+            min-height: 22px;
+            color: var(--text-dark);
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .project-name {
+            font-weight: 650;
+        }
+
+        .project-subject {
+            color: #475569;
+            font-weight: 400;
+        }
+
+        .project-subject::before {
+            content: "｜";
+            margin-right: 6px;
+            color: #cbd5e1;
         }
 
         /* ─── 紧凑编号卡片：发明专利 ─── */
@@ -889,34 +923,26 @@
         }
 
         @media (max-width: 640px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
             .project-card,
             .patent-card {
                 padding: 13px 14px;
             }
 
-            .project-card {
-                grid-template-columns: auto 1fr;
-                grid-template-areas:
-                    "index role"
-                    "time time"
-                    "title title"
-                    "topic topic";
-                column-gap: 8px;
-                row-gap: 7px;
+            .project-card-head {
+                gap: 6px;
             }
 
-            .project-card .item-badge {
-                justify-self: start;
+            .project-time {
+                padding: 3px 6px;
+                font-size: 10px;
             }
 
-            .project-card .item-authors {
-                justify-self: stretch;
-                text-align: left;
-                white-space: normal;
-            }
-
-            .project-card .item-meta {
-                padding-left: 0;
+            .project-card-content {
+                font-size: 13.5px;
             }
 
             .patent-card {
@@ -1883,98 +1909,72 @@
 
                 <div class="project-grid" id="projects-container">
                     <div class="project-card" data-category="nsfc">
-                        <div class="item-title"><span class="trans-zh">国家重点研发计划青年科学家项目</span><span class="trans-en">National Key R&amp;D Program Young Scientist Project</span></div>
-                        <div class="item-meta"><span class="trans-zh">面向红外感知的感算异构集成类脑视觉芯片</span><span class="trans-en">Heterogeneously Integrated Neuromorphic Vision Chip for Infrared Sensing and Computing</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.10–2029.09</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2026.10–2029.09</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">国家重点研发计划青年科学家项目</span><span class="trans-en">National Key R&amp;D Program Young Scientist Project</span></span><span class="project-subject"><span class="trans-zh">面向红外感知的感算异构集成类脑视觉芯片</span><span class="trans-en">Heterogeneously Integrated Neuromorphic Vision Chip for Infrared Sensing and Computing</span></span></div>
                     </div>
                     <div class="project-card" data-category="enterprise">
-                        <div class="item-title"><span class="trans-zh">浙大科创—常淳科技创新联合实验室</span><span class="trans-en">ZJU Innovation Center–Changchun Technology Joint Innovation Laboratory</span></div>
-                        <div class="item-meta"><span class="trans-zh">面向AI服务器应用的高性能存储器</span><span class="trans-en">High-Performance Memory for AI Server Applications</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.09–2029.10</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2026.09–2029.10</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">浙大科创—常淳科技创新联合实验室</span><span class="trans-en">ZJU Innovation Center–Changchun Technology Joint Innovation Laboratory</span></span><span class="project-subject"><span class="trans-zh">面向AI服务器应用的高性能存储器</span><span class="trans-en">High-Performance Memory for AI Server Applications</span></span></div>
                     </div>
                     <div class="project-card" data-category="nsfc">
-                        <div class="item-title"><span class="trans-zh">某基金重点项目课题</span><span class="trans-en">Key Project Topic of a Certain Fund</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.06–2029.05</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2026.06–2029.05</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">某基金重点项目课题</span><span class="trans-en">Key Project Topic of a Certain Fund</span></span></div>
                     </div>
                     <div class="project-card" data-category="provincial">
-                        <div class="item-title"><span class="trans-zh">浙江省自然科学基金重点项目</span><span class="trans-en">Key Project of the Natural Science Foundation of Zhejiang Province</span></div>
-                        <div class="item-meta"><span class="trans-zh">面向小样本学习的忆阻神经网络突触计算核心研究</span><span class="trans-en">Core Synaptic Computing for Memristive Neural Networks toward Few-Shot Learning</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.01–2028.12</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2026.01–2028.12</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">浙江省自然科学基金重点项目</span><span class="trans-en">Key Project of the Natural Science Foundation of Zhejiang Province</span></span><span class="project-subject"><span class="trans-zh">面向小样本学习的忆阻神经网络突触计算核心研究</span><span class="trans-en">Core Synaptic Computing for Memristive Neural Networks toward Few-Shot Learning</span></span></div>
                     </div>
                     <div class="project-card" data-category="nsfc">
-                        <div class="item-title"><span class="trans-zh">国家自然科学基金重点项目</span><span class="trans-en">Key Project of the National Natural Science Foundation of China</span></div>
-                        <div class="item-meta"><span class="trans-zh">IGZO铁电栅/浮栅晶体管阵列及其多模态智能感知应用</span><span class="trans-en">IGZO Ferroelectric-Gate/Floating-Gate Transistor Arrays and Multimodal Intelligent Sensing Applications</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026.01–2029.12</div>
-                        <span class="item-badge"><span class="trans-zh">课题负责人</span><span class="trans-en">Task Lead</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role role-lead"><span class="trans-zh">课题负责人</span><span class="trans-en">Task Lead</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2026.01–2029.12</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">国家自然科学基金重点项目</span><span class="trans-en">Key Project of the National Natural Science Foundation of China</span></span><span class="project-subject"><span class="trans-zh">IGZO铁电栅/浮栅晶体管阵列及其多模态智能感知应用</span><span class="trans-en">IGZO Ferroelectric-Gate/Floating-Gate Transistor Arrays and Multimodal Intelligent Sensing Applications</span></span></div>
                     </div>
                     <div class="project-card" data-category="provincial">
-                        <div class="item-title"><span class="trans-zh">苏州实验室开放项目探索课题</span><span class="trans-en">Suzhou Laboratory Open Research Exploratory Project</span></div>
-                        <div class="item-meta"><span class="trans-zh">基于单晶体管铁电突触器件实现的DropConnect</span><span class="trans-en">DropConnect Implemented with Single-Transistor Ferroelectric Synaptic Devices</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025.01–2026.12</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2025.01–2026.12</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">苏州实验室开放项目探索课题</span><span class="trans-en">Suzhou Laboratory Open Research Exploratory Project</span></span><span class="project-subject"><span class="trans-zh">基于单晶体管铁电突触器件实现的DropConnect</span><span class="trans-en">DropConnect Implemented with Single-Transistor Ferroelectric Synaptic Devices</span></span></div>
                     </div>
                     <div class="project-card" data-category="provincial">
-                        <div class="item-title"><span class="trans-zh">浙大集成电路学院“创芯计划”开放课题专项</span><span class="trans-en">“Chip Innovation Program” Open Project, School of Integrated Circuits, ZJU</span></div>
-                        <div class="item-meta"><span class="trans-zh">基于55 nm CMOS的高密度三维阻变存储器</span><span class="trans-en">High-Density 3D Resistive Memory Based on 55 nm CMOS</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025.01–2025.12</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2025.01–2025.12</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">浙大集成电路学院“创芯计划”开放课题专项</span><span class="trans-en">“Chip Innovation Program” Open Project, School of Integrated Circuits, ZJU</span></span><span class="project-subject"><span class="trans-zh">基于55 nm CMOS的高密度三维阻变存储器</span><span class="trans-en">High-Density 3D Resistive Memory Based on 55 nm CMOS</span></span></div>
                     </div>
                     <div class="project-card" data-category="provincial">
-                        <div class="item-title"><span class="trans-zh">杭州城西科创大走廊创新发展专项资金</span><span class="trans-en">Hangzhou West Science and Technology Innovation Corridor Development Program</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2024.01–2025.12</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2024.01–2025.12</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">杭州城西科创大走廊创新发展专项资金</span><span class="trans-en">Hangzhou West Science and Technology Innovation Corridor Development Program</span></span></div>
                     </div>
                     <div class="project-card" data-category="nsfc">
-                        <div class="item-title"><span class="trans-zh">国家自然科学基金青年基金项目</span><span class="trans-en">National Natural Science Foundation of China Young Scientists Fund</span></div>
-                        <div class="item-meta"><span class="trans-zh">用于实现忆阻神经网络dropout功能的自选择突触器件研究</span><span class="trans-en">Self-Selective Synaptic Devices for Dropout in Memristive Neural Networks</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2023.01–2025.12</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2023.01–2025.12</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">国家自然科学基金青年基金项目</span><span class="trans-en">National Natural Science Foundation of China Young Scientists Fund</span></span><span class="project-subject"><span class="trans-zh">用于实现忆阻神经网络dropout功能的自选择突触器件研究</span><span class="trans-en">Self-Selective Synaptic Devices for Dropout in Memristive Neural Networks</span></span></div>
                     </div>
                     <div class="project-card" data-category="nsfc">
-                        <div class="item-title"><span class="trans-zh">2022年国家重点研发计划</span><span class="trans-en">2022 National Key R&amp;D Program</span></div>
-                        <div class="item-meta"><span class="trans-zh">高可靠工艺技术研究设施体系</span><span class="trans-en">High-Reliability Process Technology Research Facility System</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2022.10–2025.09</div>
-                        <span class="item-badge"><span class="trans-zh">项目骨干</span><span class="trans-en">Core Member</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role role-core"><span class="trans-zh">项目骨干</span><span class="trans-en">Core Member</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2022.10–2025.09</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">2022年国家重点研发计划</span><span class="trans-en">2022 National Key R&amp;D Program</span></span><span class="project-subject"><span class="trans-zh">高可靠工艺技术研究设施体系</span><span class="trans-en">High-Reliability Process Technology Research Facility System</span></span></div>
                     </div>
                     <div class="project-card" data-category="provincial">
-                        <div class="item-title"><span class="trans-zh">2022年浙江省自然科学基金重大项目</span><span class="trans-en">2022 Major Project of the Natural Science Foundation of Zhejiang Province</span></div>
-                        <div class="item-meta"><span class="trans-zh">后摩尔硅基异质集成神经形态计算关键技术</span><span class="trans-en">Key Technologies for Post-Moore Silicon-Based Heterogeneous Integrated Neuromorphic Computing</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2023.01–2025.12</div>
-                        <span class="item-badge"><span class="trans-zh">项目骨干</span><span class="trans-en">Core Member</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role role-core"><span class="trans-zh">项目骨干</span><span class="trans-en">Core Member</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2023.01–2025.12</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">2022年浙江省自然科学基金重大项目</span><span class="trans-en">2022 Major Project of the Natural Science Foundation of Zhejiang Province</span></span><span class="project-subject"><span class="trans-zh">后摩尔硅基异质集成神经形态计算关键技术</span><span class="trans-en">Key Technologies for Post-Moore Silicon-Based Heterogeneous Integrated Neuromorphic Computing</span></span></div>
                     </div>
                     <div class="project-card" data-category="enterprise">
-                        <div class="item-title"><span class="trans-zh">数据库数据保全技术咨询</span><span class="trans-en">Database Data Preservation Technical Consulting</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2024-12-20–2025-04-01</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2024-12-20–2025-04-01</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">数据库数据保全技术咨询</span><span class="trans-en">Database Data Preservation Technical Consulting</span></span></div>
                     </div>
                     <div class="project-card" data-category="enterprise">
-                        <div class="item-title"><span class="trans-zh">一种高速斩拌机的研发</span><span class="trans-en">Development of a High-Speed Bowl Cutter</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025-04-05–2026-04-04</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2025-04-05–2026-04-04</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">一种高速斩拌机的研发</span><span class="trans-en">Development of a High-Speed Bowl Cutter</span></span></div>
                     </div>
                     <div class="project-card" data-category="enterprise">
-                        <div class="item-title"><span class="trans-zh">智能颜色实验室物料管理系统</span><span class="trans-en">Intelligent Color Laboratory Material Management System</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2025-10-01–2026-09-30</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2025-10-01–2026-09-30</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">智能颜色实验室物料管理系统</span><span class="trans-en">Intelligent Color Laboratory Material Management System</span></span></div>
                     </div>
                     <div class="project-card" data-category="enterprise">
-                        <div class="item-title"><span class="trans-zh">适配国产AI算力的三维堆叠高带宽内存关键工艺开发</span><span class="trans-en">Key Process Development of 3D-Stacked High-Bandwidth Memory for Domestic AI Computing Platforms</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2026-05-10–2027-05-09</div>
-                        <span class="item-badge"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role"><span class="trans-zh">主持</span><span class="trans-en">PI</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2026-05-10–2027-05-09</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">适配国产AI算力的三维堆叠高带宽内存关键工艺开发</span><span class="trans-en">Key Process Development of 3D-Stacked High-Bandwidth Memory for Domestic AI Computing Platforms</span></span></div>
                     </div>
                     <div class="project-card" data-category="enterprise">
-                        <div class="item-title"><span class="trans-zh">隔离芯片高耐压电容器件关键技术研究</span><span class="trans-en">Key Technologies of High-Voltage Capacitor Devices for Isolation Chips</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2022-10-01–2025-06-30</div>
-                        <span class="item-badge"><span class="trans-zh">参与</span><span class="trans-en">Participant</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role role-participant"><span class="trans-zh">参与</span><span class="trans-en">Participant</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2022-10-01–2025-06-30</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">隔离芯片高耐压电容器件关键技术研究</span><span class="trans-en">Key Technologies of High-Voltage Capacitor Devices for Isolation Chips</span></span></div>
                     </div>
                     <div class="project-card" data-category="enterprise">
-                        <div class="item-title"><span class="trans-zh">电源芯片高耐压LDMOS器件关键技术研究</span><span class="trans-en">Key Technologies of High-Voltage LDMOS Devices for Power Chips</span></div>
-                        <div class="item-authors"><span class="trans-zh">项目周期：</span><span class="trans-en">Duration: </span>2022-09-29–2025-06-30</div>
-                        <span class="item-badge"><span class="trans-zh">参与</span><span class="trans-en">Participant</span></span>
+                        <div class="project-card-head"><span class="project-index" aria-hidden="true"></span><span class="project-role role-participant"><span class="trans-zh">参与</span><span class="trans-en">Participant</span></span><span class="project-time"><i class="fa-regular fa-calendar"></i>2022-09-29–2025-06-30</span></div>
+                        <div class="project-card-content"><span class="project-name"><span class="trans-zh">电源芯片高耐压LDMOS器件关键技术研究</span><span class="trans-en">Key Technologies of High-Voltage LDMOS Devices for Power Chips</span></span></div>
                     </div>
                 </div>
             </section>
